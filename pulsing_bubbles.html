@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Infinite Pulse Circle</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #222;
+        margin: 0;
+    }
+
+    .pulsing-circle {
+        width: 100px;
+        height: 100px;
+        background-color: #e74c3c;
+        border-radius: 50%;
+        
+        /* pulse 애니메이션을 1.5초 동안 무한 반복(infinite), 부드럽게(easeInOut) 실행 */
+        animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    /* 애니메이션 키프레임 정의 */
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.4); /* 가장 커졌을 때 */
+        }
+        100% {
+            transform: scale(1); /* 원래 크기로 복귀 */
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="pulsing-circle"></div>
+</body>
+</html>

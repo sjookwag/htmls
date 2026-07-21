@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Circle Zoom Animation</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #222;
+        margin: 0;
+    }
+
+    .circle {
+        width: 100px;
+        height: 100px;
+        background-color: #3498db;
+        border-radius: 50%; /* 완벽한 원형 생성 */
+        
+        /* 크기가 변할 때 0.3초 동안 부드럽게 전환되도록 설정 */
+        transition: transform 0.3s ease-in-out;
+    }
+
+    /* 마우스를 올렸을 때 크기를 1.5배로 키움 */
+    .circle:hover {
+        transform: scale(1.5);
+    }
+</style>
+</head>
+<body>
+    <div class="circle"></div>
+</body>
+</html>

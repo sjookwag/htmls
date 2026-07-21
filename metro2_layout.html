@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro UI - Layout 2</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+    }
+    .canvas {
+        width: 320px;
+        height: 520px;
+        background-color: #1a1a1a;
+        padding: 8px;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.4fr repeat(6, 1fr) 1.2fr;
+        gap: 6px;
+    }
+    .box-orange { background-color: #fa6800; }
+    .box-green { background-color: #00a300; }
+    .box-blue { background-color: #1ba1e2; }
+</style>
+</head>
+<body>
+    <div class="canvas">
+        <div class="box-orange"></div>
+        <div class="box-green"></div>
+        <div class="box-green"></div>
+        <div class="box-green"></div>
+        <div class="box-green"></div>
+        <div class="box-green"></div>
+        <div class="box-green"></div>
+        <div class="box-blue"></div>
+    </div>
+</body>
+</html>

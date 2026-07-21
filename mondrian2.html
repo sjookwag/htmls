@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mondrian Layout 2</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #222;
+    }
+
+    .canvas {
+        /* 이미지와 유사한 가로세로 비율 설정 */
+        width: 80vw;
+        height: 50vw; 
+        max-width: 960px;
+        max-height: 600px;
+        
+        /* 굵은 검은색 테두리 및 선(gap) */
+        background-color: #050505;
+        display: grid;
+        grid-template-columns: 1.2fr 6fr 1.5fr 1.5fr;
+        grid-template-rows: 1.5fr 1.5fr 2fr 1.5fr;
+        gap: 1vw;
+        border: 1vw solid #050505;
+    }
+
+    /* 좌측 라인 */
+    .box-red-top-left {
+        background-color: #ce2b23; 
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+    }
+    .box-blue-mid-left {
+        background-color: #084c9e; 
+        grid-column: 1 / 2;
+        grid-row: 2 / 4;
+    }
+    .box-green-bot-left {
+        background-color: #22c574; 
+        grid-column: 1 / 2;
+        grid-row: 4 / 5;
+    }
+
+    /* 중앙 라인 */
+    .box-blue-large {
+        background-color: #084c9e; 
+        grid-column: 2 / 3;
+        grid-row: 1 / 4;
+    }
+    .box-white-bot-mid {
+        background-color: #ffffff; 
+        grid-column: 2 / 3;
+        grid-row: 4 / 5;
+    }
+
+    /* 우측 상단 2x2 그리드 */
+    .box-grey-light {
+        background-color: #bebebe; 
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+    }
+    .box-grey-dark {
+        background-color: #777777; 
+        grid-column: 4 / 5;
+        grid-row: 1 / 2;
+    }
+    .box-grey-mid {
+        background-color: #888888; 
+        grid-column: 3 / 4;
+        grid-row: 2 / 3;
+    }
+    .box-black {
+        background-color: #0a0a0a; 
+        grid-column: 4 / 5;
+        grid-row: 2 / 3;
+    }
+
+    /* 우측 하단 큰 빨강 */
+    .box-red-bottom-right {
+        background-color: #ce2b23; 
+        grid-column: 3 / 5;
+        grid-row: 3 / 5;
+    }
+
+    /* 화면이 커질 때 선 굵기 최대치 제한 */
+    @media (min-width: 960px) {
+        .canvas {
+            gap: 10px;
+            border: 10px solid #050505;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="canvas">
+        <!-- Left Column -->
+        <div class="box-red-top-left"></div>
+        <div class="box-blue-mid-left"></div>
+        <div class="box-green-bot-left"></div>
+
+        <!-- Middle Column -->
+        <div class="box-blue-large"></div>
+        <div class="box-white-bot-mid"></div>
+
+        <!-- Right Column Top 2x2 -->
+        <div class="box-grey-light"></div>
+        <div class="box-grey-dark"></div>
+        <div class="box-grey-mid"></div>
+        <div class="box-black"></div>
+
+        <!-- Right Column Bottom -->
+        <div class="box-red-bottom-right"></div>
+    </div>
+</body>
+</html>

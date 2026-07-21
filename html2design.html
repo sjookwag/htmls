@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mondrian Layout</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #222; /* 그림을 돋보이게 하기 위한 짙은 회색 배경 */
+    }
+
+    .canvas {
+        /* 원본 이미지와 유사한 비율(약 1.6:1) 설정 */
+        width: 80vw;
+        height: 50vw; 
+        max-width: 900px;
+        max-height: 560px;
+        
+        /* 검은색 배경과 gap을 이용해 테두리(선) 생성 */
+        background-color: #050505;
+        display: grid;
+        grid-template-columns: 1fr 7.5fr 1.2fr;
+        grid-template-rows: 3.5fr 2fr 1.5fr 2.5fr;
+        gap: 1.2vw;
+        border: 1.2vw solid #050505;
+    }
+
+    /* 각 색상 블록 매핑 */
+    .box-red {
+        background-color: #e94822; /* 주홍/빨강 */
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+    }
+
+    .box-white-left {
+        background-color: #ececec; /* 약간 톤 다운된 흰색 (좌측) */
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+
+    .box-blue {
+        background-color: #2ab7f7; /* 하늘색 */
+        grid-column: 1 / 2;
+        grid-row: 3 / 5;
+    }
+
+    .box-black-main {
+        background-color: #050505; /* 우측 상단 거대한 검은색 영역 */
+        grid-column: 2 / 4;
+        grid-row: 1 / 3;
+    }
+
+    .box-white-main {
+        background-color: #ffffff; /* 하단 중앙 거대한 흰색 영역 */
+        grid-column: 2 / 3;
+        grid-row: 3 / 5;
+    }
+
+    .box-white-right {
+        background-color: #ffffff; /* 우측 하단 작은 흰색 영역 */
+        grid-column: 3 / 4;
+        grid-row: 3 / 4;
+    }
+
+    .box-green {
+        background-color: #22d386; /* 우측 하단 녹색 영역 */
+        grid-column: 3 / 4;
+        grid-row: 4 / 5;
+    }
+
+    /* 화면이 커질 때 선 굵기가 무한정 커지지 않도록 고정 */
+    @media (min-width: 900px) {
+        .canvas {
+            gap: 12px;
+            border: 12px solid #050505;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="canvas">
+        <div class="box-red"></div>
+        <div class="box-white-left"></div>
+        <div class="box-blue"></div>
+        <div class="box-black-main"></div>
+        <div class="box-white-main"></div>
+        <div class="box-white-right"></div>
+        <div class="box-green"></div>
+    </div>
+</body>
+</html>

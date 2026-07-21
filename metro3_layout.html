@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro UI - Layout 3</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+    }
+    .canvas {
+        width: 320px;
+        height: 520px;
+        background-color: #1a1a1a;
+        padding: 8px;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.4fr 3.2fr 1.2fr;
+        gap: 6px;
+    }
+    .box-blue { background-color: #1ba1e2; }
+    .box-orange-container {
+        background-color: #fa6800;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+        background-color: #fa6800;
+        border: 2px solid #fa6800;
+    }
+    .sub-col {
+        background-color: #fa6800;
+        border-right: 1px solid rgba(255,255,255,0.4);
+    }
+    .sub-col:last-child {
+        border-right: none;
+    }
+    .box-yellow { background-color: #f3b200; }
+</style>
+</head>
+<body>
+    <div class="canvas">
+        <div class="box-blue"></div>
+        <div class="box-orange-container">
+            <div class="sub-col"></div>
+            <div class="sub-col"></div>
+            <div class="sub-col"></div>
+            <div class="sub-col"></div>
+            <div class="sub-col"></div>
+        </div>
+        <div class="box-yellow"></div>
+    </div>
+</body>
+</html>
